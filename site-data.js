@@ -1,28 +1,51 @@
 /* Owner content: update this file when official details are available.
-   Dates should use ISO format with timezone, e.g. 2027-06-12T09:00:00-04:00.
+   Exact game times should use ISO timestamps with timezone. Event dates can be all-day.
    Leave unknown values null. Empty arrays produce honest coming-soon states. */
 window.RIPPERS = {
   teamName: 'Mavin Rippers',
-  heroImage: 'assets/hero-placeholder.webp',
-  heroImageIsPlaceholder: true,
+  heroImage: 'assets/rippers-player.webp',
+  heroImageIsPlaceholder: false,
+  logo: 'assets/rippers-logo.webp',
+  banner: 'assets/rippers-banner.webp',
   tournament: {
-    name: 'Rip City Tournament',
-    dateLabel: 'March 2027',
-    startDate: null,
-    endDate: null,
-    venue: null,
-    location: null,
+    name: 'Rip City Roller Tournament',
+    dateLabel: 'March 27, 2027',
+    startDate: '2027-03-27',
+    endDate: '2027-03-28', // Exclusive end date for an all-day calendar event.
+    allDay: true,
+    venue: 'Rockville Sportsplex',
+    location: 'Rockville, MD',
     address: null,
-    mapUrl: null,
-    divisions: [],
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Rockville+Sportsplex+Rockville+MD',
+    divisions: ['18U-Club', 'Bronze-Silver', 'Gold'],
     registrationUrl: null,
     registrationDeadline: null,
-    entryFee: null,
+    entryFee: '$750 per team',
+    standardFee: 750,
+    earlyBirdFee: 675,
+    earlyBirdDeadline: '2027-02-01',
+    earlyBirdDateLabel: 'February 1, 2027',
+    poster: 'assets/rip-city-poster.webp',
+    wideFlyer: 'assets/rip-city-flyer-wide.webp',
+    prizes: 'Cash prizes for division winners. Prizes from Rinkster, Mavin Hockey, and Sickmitts for MVP and top goalies.',
     formatLabel: null,
     gameGuarantee: null,
     rulesUrl: null,
-    downloads: [],
-    faqs: []
+    downloads: [{title:'Rip City tournament flyer', url:'assets/rip-city-poster.webp', type:'Portrait'}, {title:'Rip City landscape flyer', url:'assets/rip-city-flyer-wide.webp', type:'Landscape'}],
+    clinic: {
+      title: 'Open training with John Schiavo',
+      dateLabel: 'March 28, 2027',
+      price: '$50 per person',
+      note: 'Limited spots available. Training is a separate event from team tournament registration.'
+    },
+    supporters: ['Sickmitts', 'Mavin Hockey', 'Rinkster', 'Jersey Mike’s', 'Best Shift Hockey']
+  },
+  registration: {
+    // Email delivery will be connected after the organizer provides the destination.
+    // Set a verified HTTPS submission endpoint before enabling collection.
+    organizerEmail: null,
+    endpoint: null,
+    enabled: false
   },
   /* Games: {id, date, division, home, away, homeScore, awayScore,
      status: 'scheduled'|'live'|'final', venue, tournament: 'Rip City Tournament'} */
@@ -30,12 +53,24 @@ window.RIPPERS = {
   /* Roster: {name, number, position, photo}; photo can be null. */
   roster: [],
   /* Updates: { title, date: 'YYYY-MM-DD', category, excerpt, url } */
-  updates: [],
+  updates: [{
+    title:'Rip City hits Rockville on March 27',
+    date:'2026-11-30',
+    category:'Tournament announcement',
+    excerpt:'Three divisions. Cash prizes for division winners. $675 early-bird team entry by February 1, then $750 per team.',
+    url:'#/rip-city'
+  }, {
+    title:'Train with John Schiavo',
+    date:'2026-11-30',
+    category:'March 28 training',
+    excerpt:'Open training follows the tournament on March 28, 2027. $50 per person, with limited spots available.',
+    url:'#/rip-city?section=training'
+  }],
   /* Gallery: { src, alt, caption, credit }; use owner-approved photos only. */
-  gallery: [],
+  gallery: [{src:'assets/rippers-player.webp', alt:'Rippers player wearing the pink team jersey', caption:'The Rippers, in full color.', credit:''}, {src:'assets/rippers-banner.webp', alt:'Home of the Rippers banner, sponsored by Mavin Hockey', caption:'Home of the Rippers.', credit:''}],
   /* Partners: {name, logo, url}; only add confirmed partners. */
   partners: [],
   /* Add only verified, owner-approved public links. */
-  socialLinks: [],
+  socialLinks: [{label:'Instagram', url:'https://www.instagram.com/dcphantomrippers/'}],
   contactEmail: null
 };

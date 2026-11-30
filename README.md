@@ -1,83 +1,83 @@
 # Mavin Rippers
 
-A responsive roller hockey team website with a featured **Rip City Tournament** tab, plus Home, Scores, Schedule, and The Team.
+A responsive team website with Home, Scores, Schedule, The Team, and a featured Rip City Roller Tournament hub.
 
-**Stage:** client template suggestion. **Full launch target:** mid-December 2026. **Tournament month:** March 2027. The GitHub Pages URL is a concept preview; a `noindex,nofollow` tag keeps this review version out of search indexing.
+**Client review version.** Full launch target: mid-December 2026. The `noindex,nofollow` tag and concept-preview footer remain until launch approval.
 
-## Included in this version
+## Confirmed event information
 
-- Dedicated tournament hub with section navigation, registration status, divisions, format, venue, FAQ, and downloadable resource support
-- Searchable scores and schedule, event/division/status filters, and direct game links
-- Team records calculated from published final scores (games played, wins/losses/draws, goals for/against, and goal difference)
-- News dispatch, roster, partner, and gallery sections driven by owner content
-- Accessible photo lightbox, mobile menu, reduced-motion support, and calendar export once dates are confirmed
-- Self-hosted typography, one labeled AI image placeholder, and no emoji icons
+From the supplied tournament flyer:
 
-No live score feed or registration payment system is connected. Those links and records are ready to be added when the owners provide them.
+- **Tournament:** March 27, 2027 at Rockville Sportsplex, Rockville, Maryland
+- **Regular entry:** $750 per team
+- **Early bird:** $675 per team for registration by February 1, 2027
+- **Three divisions, as printed:** 18U-Club / Bronze-Silver / Gold
+- **Prizes:** cash prizes for division winners; Rinkster, Mavin Hockey, and Sickmitts prizes for MVP and top goalies
+- **Open training:** John Schiavo, March 28, 2027; $50 per person, limited spots
 
-Design uses black, hot pink, electric cyan, and white from the supplied color reference. The US Roller Cup site inspired the event-focused information structure. No branding or code was copied from that site.
+Exact game times, competition format, roster requirements, game guarantee, the final registration cutoff, and official rules have not been supplied. February 1 is the early-bird cutoff, not an assumed final registration deadline. Training interest does not reserve a training spot.
+
+## Homepage team registration
+
+The form collects team name, division, optional city and estimated player count, team contact name, email, phone, optional training interest, and notes. It provides required-field and phone validation, a review screen, and an edit action.
+
+**Delivery is intentionally disabled until the organizer supplies the Mavin Rippers email and a submission service is connected.** Visitors can fill out and review the form, but the preview states that no entry has been sent. The form does not collect payment.
+
+Drafts remain in page memory while navigating within the site. They are not saved to local storage, committed to GitHub, or uploaded during preview. Reloading or closing the page clears a draft.
+
+### Connect delivery later
+
+GitHub Pages serves static files and does not send email on its own. Once the organizer email is available, connect a suitable email/form backend and verify delivery before enabling collection.
+
+In `site-data.js`, `registration` contains:
+
+```js
+registration: {
+  organizerEmail: null, // Recipient will be supplied later.
+  endpoint: null,      // Verified HTTPS JSON submission endpoint.
+  enabled: false      // Keep false until delivery has been verified.
+}
+```
+
+`organizerEmail` alone does not enable sending. Never place private API keys or email-service credentials in these public files.
+
+The prepared client sends a JSON POST containing the form fields, event name, event date, listed entry fee in USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. The backend must enforce its own validation, spam protection, and registration policies. It must return a successful HTTP status and JSON `{ "success": true }` or `{ "ok": true }` after accepting an entry. A rejected or unconfirmed response never displays a success message. The form includes a timeout and prevents repeated submission after confirmed success.
+
+## Artwork
+
+The owner-supplied player photograph, logo, banner, and event flyers replace the previous AI hero and code poster. Assets are optimized WebP copies; original Photos Library files are unchanged. See [ASSETS.md](ASSETS.md).
 
 ## Run locally
 
-No installation or build step is needed. From this folder:
+No dependencies or build step:
 
 ```sh
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173`. Hash routes work on GitHub Pages without rewrites.
+Open `http://127.0.0.1:4173/`. Hash routes work on GitHub Pages without rewrites.
 
-## Owner updates
+## Content updates
 
-Edit **site-data.js** to add confirmed tournament dates, venue, location, divisions, registration and rules links, game results, roster, social links, and a public contact email. Unknown fields are intentionally `null`, with no invented scores, players, sponsors, dates, or registration offers.
+Edit `site-data.js` for tournament information, `games`, `roster`, `updates`, `gallery`, `partners`, social links, and public contact details.
 
-Additional tournament fields include `address`, `mapUrl`, `registrationDeadline`, `entryFee`, `formatLabel`, `gameGuarantee`, and `downloads` (`{title, url, type}`). Dates are shown as March 2027 until exact dates are confirmed.
+- Games: `{id, date, division, home, away, homeScore, awayScore, status, venue, tournament}`. Status is `scheduled`, `live`, or `final`; exact game timestamps include a timezone.
+- Roster: `{name, number, position, photo}`. Photo can be a relative path, HTTPS URL, or `null`.
+- Gallery: `{src, alt, caption, credit}`.
+- Updates: `{title, date, category, excerpt, url}`. Internal links can use `#/rip-city`.
+- Partners: `{name, logo, url}`. Add only confirmed partners.
+- Tournament resources: `{title, url, type}` in `tournament.downloads`.
 
-`updates` uses `{title, date, category, excerpt, url}`. `gallery` uses `{src, alt, caption, credit}`. `partners` uses `{name, logo, url}`. Add only verified owner-approved content. Gallery photos open in a keyboard-accessible viewer. External links open safely in a new tab.
+Results and team records are based on manually maintained game data. There is no live score feed. The all-day tournament calendar event covers March 27 only; the March 28 training is described separately. Early-bird pricing changes after February 1 in the event’s Eastern time zone.
 
-Before the mid-December launch, replace the hero with an owner-approved photo, confirm the final team name/logo, add public contact and social links, confirm the tournament details and registration destination, and remove the preview robots tag and concept label when approved for the official launch.
+## Site files
 
-An example game record (illustrative only; replace before adding):
-
-```js
-{
-  id: 'game-001',
-  date: '2027-06-12T10:00:00-04:00', // example, not a tournament announcement
-  division: 'Division name',
-  home: 'Mavin Rippers',
-  away: 'Opponent name',
-  homeScore: null,
-  awayScore: null,
-  status: 'scheduled', // scheduled, live, or final
-  venue: 'Confirmed rink',
-  tournament: 'Rip City Tournament'
-}
-```
-
-Scores and schedule filters render these records automatically. Scores are manually maintained; no external live-score feed is connected. The registration button appears only when an official URL is added. Add `startDate` and optional `endDate` as ISO timestamps with timezone to enable a downloadable calendar event.
-
-Roster records use `{ name, number, position, photo }`. Photo is a relative asset path or HTTPS URL, or `null`. No player photos are generated.
-
-## Replace the single AI placeholder
-
-The only AI image is **assets/hero-placeholder.webp**, made with the built-in image generation tool as temporary rink artwork. The tournament poster, MR monogram, and icons are code graphics.
-
-1. Place an owner-approved real photo in `assets/`.
-2. Set `heroImage` in `site-data.js` to its relative path.
-3. Set `heroImageIsPlaceholder: false` to remove the concept-image label.
-
-Use a landscape image, with the subject toward the right so the headline stays readable. Suggested width: 1600–2400 pixels. See [ASSETS.md](ASSETS.md) for the generation prompt and font license.
-
-## GitHub Pages
-
-Publish the `main` branch from the repository root in **Settings → Pages → Deploy from a branch**. The `.nojekyll` file preserves the plain static source. No API keys, build service, or paid dependencies are needed.
-
-## Files
-
-- `index.html` — document shell, navigation, footer, metadata
-- `styles.css` — responsive styling and motion preferences
-- `app.js` — page routes, content rendering, filters, mobile menu, calendar download
+- `index.html` — navigation, metadata, footer, photo viewer
+- `app.js` — pages, routes, filters, photo viewer, calendar download
+- `registration.js` — team-entry form, draft/review state, and prepared delivery handler
+- `styles.css` — original site styling
+- `event.css` — supplied artwork, legible type, responsive registration styling
 - `site-data.js` — owner-editable content
-- `assets/` — single placeholder image, font, favicon, and font license
+- `assets/` — supplied artwork and self-hosted font
 
-Accessibility includes keyboard navigation, visible focus styles, a skip link, semantic headings, accessible filter labels, reduced-motion support, and mobile navigation with Escape-to-close.
+GitHub Pages publishes `main` from `/`. Before the official launch, connect and verify the registration destination, confirm remaining event rules and game information, and remove the preview label and robots tag once approved.

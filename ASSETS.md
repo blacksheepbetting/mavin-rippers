@@ -1,19 +1,22 @@
-# Asset notes
+# Supplied assets
 
-## Temporary AI image
+The November 30 update uses the artwork and photograph supplied by the user. No new AI images were created. The previous AI hero has been removed from the current site source.
 
-**File:** `assets/hero-placeholder.webp`
+| Website file | Supplied asset | Use |
+| --- | --- | --- |
+| `assets/rip-city-poster.webp` | Full-resolution portrait Rip City flyer (`E889A507…png`) | Home feature, tournament page, full-size resource |
+| `assets/rip-city-flyer-wide.webp` | Landscape Rip City flyer (`C0D85729…jpeg`) | Landscape resource and social-sharing image |
+| `assets/rippers-logo.webp` | Phantom Rippers logo (`F34D9843…jpeg`) | Header team mark |
+| `assets/rippers-player.webp` | Player in pink Rippers jersey (`688E43B7…png`) | Homepage hero, team page, gallery |
+| `assets/rippers-banner.webp` | Home of the Rippers / Mavin Hockey banner (`3C1C954F…png`) | Team page, homepage team feature, gallery |
+| `assets/favicon.png` | Resized supplied logo | Browser icon |
 
-Created with the built-in image generation tool, then compressed to WebP. It is concept artwork, not a photo of Mavin Rippers players. It is labeled on the website and meant to be replaced by the owners' photography.
-
-**Generation prompt:**
-
-> Use case: ads-marketing. Asset type: landscape website hero background photograph for a roller hockey team, very wide 3:2 or 16:9 composition. Primary request: Cinematic editorial sports photograph of an inline roller hockey player in black gear with hot pink jersey accents and an inline roller skate visibly having four small wheels in a row, skating across an indoor dry sport court, hockey stick extended low toward a black puck. Subject is on the right half of frame, left half mostly empty dark court and atmospheric black negative space for website headline. Low camera angle near court level, realistic movement and restrained motion blur, a second distant player barely visible. Lighting: hard cyan arena lights on one side, vivid magenta arena glow on the other, dark industrial indoor roller hockey rink, deep black shadows, realistic matte dry sport court with subtle reflections, no ice or snow. Palette near black #090b10, electric cyan #19e4eb, hot pink #fa1789, white highlights. Premium gritty athletic campaign photography, film grain, confident and energetic. NO text, NO logos, NO watermarks, NO typography, no sponsor branding. Correct roller skates, dry court, not ice hockey. This is artwork, do not depict any real identified player.
+The lower-resolution portrait flyer (`EE50A930…jpeg`) repeats the full-resolution portrait, so the higher-resolution source is used. Images were resized/transcoded for web delivery with embedded metadata omitted. Artwork, logos, and faces were not regenerated or retouched. Original Photos Library files remain unchanged.
 
 ## Font
 
-Barlow Condensed Bold, from Google Fonts, self-hosted in `assets/barlow-condensed-bold.ttf`. SIL Open Font License in `assets/OFL-Barlow.txt`.
+Barlow Condensed Bold is self-hosted in `assets/barlow-condensed-bold.ttf`, under the SIL Open Font License in `assets/OFL-Barlow.txt`.
 
-## Code graphics
+## Content provenance
 
-The Rip City poster, MR monogram, slash wordmark, favicon, and line icons are SVG/CSS/text graphics. No official team logo has been supplied or substituted. The attached Phantom Rippers/Rinkster image was used solely as a color reference, as requested.
+The tournament date, venue, divisions, pricing, early-bird cutoff, prizes, training date, coach name, training price, and Instagram handle come from the supplied event flyer. Public news cards summarize this announcement as a November 30 website update. No game times, prize amounts, player identities, roster names, or final registration deadline were invented.
