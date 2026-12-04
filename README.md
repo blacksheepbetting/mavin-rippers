@@ -14,6 +14,10 @@ A responsive team website with Home, Scores, Schedule, The Team, and a featured 
 
 The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
 
+## Updated tournament flyer
+
+The latest supplied square flyer is featured on desktop; the portrait layout is shown on mobile without cropping. The resource section provides square, portrait, and landscape versions, and social-sharing metadata uses the new landscape artwork. Division names are 18U, Club/Bronze, and Silver/Gold, confirmed by the user from the latest portrait flyer. The supplied movie has not been added to the website.
+
 ## Confirmed event information
 
 From the supplied tournament flyer:
@@ -21,7 +25,7 @@ From the supplied tournament flyer:
 - **Tournament:** March 27, 2027 at Rockville Sportsplex, Rockville, Maryland
 - **Regular entry:** $750 per team
 - **Early bird:** $675 per team for registration by February 1, 2027
-- **Three divisions, as printed:** 18U-Club / Bronze-Silver / Gold
+- **Three divisions, confirmed from the updated portrait:** 18U / Club/Bronze / Silver/Gold
 - **Prizes:** cash prizes for division winners; Rinkster, Mavin Hockey, and Sickmitts prizes for MVP and top goalies
 - **Open training:** John Schiavo, March 28, 2027; $50 per person, limited spots
 
