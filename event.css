@@ -271,3 +271,34 @@ summary { font-size: 1rem; }
   .training-card > .btn { margin-top: 25px; }
   .hero-real-photo .hero-stamp { display: none; }
 }
+
+/* Client revisions: team-first opening and reservation choice. */
+.hero-brand-banner { min-height: 620px; background: radial-gradient(ellipse at 80% 45%, #15252b 0%, #0a0b10 65%); }
+.hero-brand-banner:after { background: linear-gradient(90deg, #0a0b10 0%, #0a0b10e8 27%, #0a0b1000 58%), linear-gradient(0deg, #0a0b10, #0a0b1000 30%); }
+.hero-brand-banner .hero-art { width: 55%; height: auto; object-fit: contain; top: 50%; right: 2%; transform: translateY(-50%); }
+.hero-brand-banner .hero-content { width: 34%; margin-block: 75px; }
+.hero-brand-banner h1 { font-size: clamp(5rem,8.2vw,8rem); }
+.hero-brand-banner .hero-stamp { font-size: .75rem; background: #0a0b10d9; }
+.entry-reservation-ack { display: flex; gap: 13px; align-items: flex-start; margin-top: 20px; border: 1px solid #ff228f55; background: #ff228f08; padding: 17px; font-size: .9375rem; line-height: 1.6; cursor: pointer; }
+.entry-reservation-ack input { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--pink); }
+.entry-reservation-ack input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+.entry-review .entry-reservation-policy { font-size: .9375rem; color: #ffd6e8; border-left: 2px solid var(--pink); padding-left: 14px; }
+.home-entry-offer .reservation-callout, .registration-panel .reservation-callout { color: var(--white); font-size: .9375rem; line-height: 1.7; }
+.reservation-callout strong { color: var(--pink); }
+@media (max-width: 1000px) {
+  .hero-brand-banner .hero-content { width: 35%; }
+  .hero-brand-banner .hero-art { width: 56%; right: 0; }
+}
+@media (max-width: 760px) {
+  .hero-brand-banner { min-height: 660px; align-items: flex-end; }
+  .hero-brand-banner:after { background: linear-gradient(0deg,#0a0b10 0%,#0a0b10f2 48%,#0a0b1000 76%); }
+  .hero-brand-banner .hero-art { width: 100%; height: auto; top: 20px; right: 0; transform: none; opacity: 1; object-fit: contain; }
+  .hero-brand-banner .hero-content { width: auto; margin: 210px 6% 48px; }
+  .hero-brand-banner h1 { font-size: 6rem; }
+  .hero-brand-banner .hero-stamp { display: none; }
+  .entry-reservation-ack { padding: 16px 14px; font-size: .9375rem; }
+}
+@media (max-width: 370px) {
+  .hero-brand-banner .hero-content { margin-top: 180px; }
+  .hero-brand-banner h1 { font-size: 5.5rem; }
+}

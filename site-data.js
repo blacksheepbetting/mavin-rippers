@@ -2,8 +2,11 @@
    Exact game times should use ISO timestamps with timezone. Event dates can be all-day.
    Leave unknown values null. Empty arrays produce honest coming-soon states. */
 window.RIPPERS = {
-  teamName: 'Mavin Rippers',
-  heroImage: 'assets/rippers-player.webp',
+  teamName: 'Phantom Rippers',
+  heroImage: 'assets/rippers-banner.webp',
+  heroImageKind: 'banner', // Switch to 'photo' when an approved group photo is supplied.
+  heroAlt: 'Phantom Rippers team banner, sponsored by Mavin Hockey',
+  playerImage: 'assets/rippers-player.webp',
   heroImageIsPlaceholder: false,
   logo: 'assets/rippers-logo.webp',
   banner: 'assets/rippers-banner.webp',
@@ -23,6 +26,7 @@ window.RIPPERS = {
     entryFee: '$750 per team',
     standardFee: 750,
     earlyBirdFee: 675,
+    reservationFee: 100,
     earlyBirdDeadline: '2027-02-01',
     earlyBirdDateLabel: 'February 1, 2027',
     poster: 'assets/rip-city-poster.webp',

@@ -1,8 +1,18 @@
-# Mavin Rippers
+# Phantom Rippers
 
 A responsive team website with Home, Scores, Schedule, The Team, and a featured Rip City Roller Tournament hub.
 
 **Client review version.** Full launch target: mid-December 2026. The `noindex,nofollow` tag and concept-preview footer remain until launch approval.
+
+## December 3 client revisions
+
+- The team’s name is **Phantom Rippers**, spelled Rippers. Website text, navigation branding, page titles, metadata, and calendar producer text use this name. Mavin Hockey remains named as a sponsor; supplied artwork is preserved as provided.
+- Registration now requires a choice between **Pay in full** (the current $675 early-bird or $750 regular team rate) and **Reserve a team spot — $100, non-refundable**.
+- Choosing the reservation reveals a required non-refundable-fee acknowledgment. The choice, selected amount, and acknowledgment are retained through review/edit and included in the prepared submission data. Switching to full payment clears the reservation acknowledgment.
+- No credit toward the full entry fee, remaining balance, balance due date, or payment-processing service has been assumed. The form still does not collect payment or guarantee a reserved spot.
+- The supplied team banner replaces the individual-player homepage hero temporarily. An approved **team group photo is still needed**. Set `heroImage`, `heroAlt`, and `heroImageKind: 'photo'` in `site-data.js` when it is supplied. `playerImage` keeps the existing portrait separate for the team page.
+
+The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
 
 ## Confirmed event information
 
@@ -19,9 +29,9 @@ Exact game times, competition format, roster requirements, game guarantee, the f
 
 ## Homepage team registration
 
-The form collects team name, division, optional city and estimated player count, team contact name, email, phone, optional training interest, and notes. It provides required-field and phone validation, a review screen, and an edit action.
+The form collects team name, division, payment option, optional city and estimated player count, team contact name, email, phone, optional training interest, and notes. It provides required-field and phone validation, the conditional reservation acknowledgment, a review screen, and an edit action.
 
-**Delivery is intentionally disabled until the organizer supplies the Mavin Rippers email and a submission service is connected.** Visitors can fill out and review the form, but the preview states that no entry has been sent. The form does not collect payment.
+**Delivery is intentionally disabled until the organizer supplies the Phantom Rippers email and a submission service is connected.** Visitors can fill out and review the form, but the preview states that no entry has been sent. The form does not collect payment.
 
 Drafts remain in page memory while navigating within the site. They are not saved to local storage, committed to GitHub, or uploaded during preview. Reloading or closing the page clears a draft.
 
@@ -41,11 +51,11 @@ registration: {
 
 `organizerEmail` alone does not enable sending. Never place private API keys or email-service credentials in these public files.
 
-The prepared client sends a JSON POST containing the form fields, event name, event date, listed entry fee in USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. The backend must enforce its own validation, spam protection, and registration policies. It must return a successful HTTP status and JSON `{ "success": true }` or `{ "ok": true }` after accepting an entry. A rejected or unconfirmed response never displays a success message. The form includes a timeout and prevents repeated submission after confirmed success.
+The prepared client sends a JSON POST containing the form fields, `paymentOption` (`full` or `reserve`), `reservationAcknowledged`, event name/date, `listedEntryFee`, `selectedPaymentAmount`, `reservationFeeNonRefundable`, `paymentStatus: 'not_collected'`, currency USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. The backend must enforce its own validation, spam protection, pricing, acknowledgment, and registration policies. It must return a successful HTTP status and JSON `{ "success": true }` or `{ "ok": true }` after accepting an entry. A rejected or unconfirmed response never displays a success message. The form includes a timeout and prevents repeated submission after confirmed success.
 
 ## Artwork
 
-The owner-supplied player photograph, logo, banner, and event flyers replace the previous AI hero and code poster. Assets are optimized WebP copies; original Photos Library files are unchanged. See [ASSETS.md](ASSETS.md).
+The owner-supplied logo, banner, and event flyers are used throughout the site. The individual player photograph remains on the team page and in the gallery, with the team banner used temporarily on the opening page while a group photo is pending. Assets are optimized WebP copies; original Photos Library files are unchanged. See [ASSETS.md](ASSETS.md).
 
 ## Run locally
 

@@ -7,11 +7,13 @@ The November 30 update uses the artwork and photograph supplied by the user. No 
 | `assets/rip-city-poster.webp` | Full-resolution portrait Rip City flyer (`E889A507…png`) | Home feature, tournament page, full-size resource |
 | `assets/rip-city-flyer-wide.webp` | Landscape Rip City flyer (`C0D85729…jpeg`) | Landscape resource and social-sharing image |
 | `assets/rippers-logo.webp` | Phantom Rippers logo (`F34D9843…jpeg`) | Header team mark |
-| `assets/rippers-player.webp` | Player in pink Rippers jersey (`688E43B7…png`) | Homepage hero, team page, gallery |
-| `assets/rippers-banner.webp` | Home of the Rippers / Mavin Hockey banner (`3C1C954F…png`) | Team page, homepage team feature, gallery |
+| `assets/rippers-player.webp` | Player in pink Rippers jersey (`688E43B7…png`) | Team page and gallery; removed from the opening background at the client’s request |
+| `assets/rippers-banner.webp` | Home of the Rippers / Mavin Hockey banner (`3C1C954F…png`) | Temporary homepage hero, team page, homepage team feature, gallery |
 | `assets/favicon.png` | Resized supplied logo | Browser icon |
 
 The lower-resolution portrait flyer (`EE50A930…jpeg`) repeats the full-resolution portrait, so the higher-resolution source is used. Images were resized/transcoded for web delivery with embedded metadata omitted. Artwork, logos, and faces were not regenerated or retouched. Original Photos Library files remain unchanged.
+
+An approved team group photo has not been supplied. The team banner is a temporary replacement for the individual-player hero; it is not represented as a group photograph. The December 3 revision corrects website text to Phantom Rippers while preserving the supplied sponsor artwork.
 
 ## Font
 
