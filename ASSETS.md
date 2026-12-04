@@ -9,12 +9,14 @@ The site uses artwork and a photograph supplied by the user, including the lates
 | `assets/rip-city-flyer-wide.webp` | Updated `RIP CITY ROLLER TOURNAMENT-4.png` (1200 × 675) | Landscape resource and social-sharing image |
 | `assets/rippers-logo.webp` | Phantom Rippers logo (`F34D9843…jpeg`) | Header team mark |
 | `assets/rippers-player.webp` | Player in pink Rippers jersey (`688E43B7…png`) | Team page and gallery; removed from the opening background at the client’s request |
-| `assets/rippers-banner.webp` | Home of the Rippers / Mavin Hockey banner (`3C1C954F…png`) | Temporary homepage hero, team page, homepage team feature, gallery |
+| `assets/rippers-banner.webp` | Home of the Rippers / Mavin Hockey banner (`3C1C954F…png`) | Team page, homepage team feature, gallery |
+| `assets/rippers-team.webp` | Supplied group photograph (`E7F35CBD…heic`), 1600 × 2133 | Homepage hero, responsive desktop source |
+| `assets/rippers-team-mobile.webp` | Same supplied group photograph, 800 × 1067 | Smaller responsive homepage source |
 | `assets/favicon.png` | Resized supplied logo | Browser icon |
 
 The three latest PNG flyers replace the previous tournament artwork. Each is transcoded to WebP at its original dimensions with metadata omitted; artwork, logos, and faces are not regenerated, retouched, or cropped. Original supplied files remain unchanged. Existing portrait and landscape URLs remain available, with a revision query on website references to refresh cached artwork.
 
-An approved team group photo has not been supplied. The team banner is a temporary replacement for the individual-player hero; it is not represented as a group photograph. The December 3 revision corrects website text to Phantom Rippers while preserving the supplied sponsor artwork.
+The supplied HEIC group photograph replaces the temporary team-banner hero. Its display orientation is preserved, then resized and transcoded to WebP with metadata omitted. All people and jerseys remain original; the blend, tonal adjustment, and responsive framing are CSS only. The alternate `IMG_0267.JPG` contains a caption overlay and is not used. Original supplied files are unchanged. The December 3 revision corrects website text to Phantom Rippers while preserving supplied sponsor artwork.
 
 ## Font
 

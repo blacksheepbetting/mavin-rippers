@@ -3,9 +3,12 @@
    Leave unknown values null. Empty arrays produce honest coming-soon states. */
 window.RIPPERS = {
   teamName: 'Phantom Rippers',
-  heroImage: 'assets/rippers-banner.webp',
-  heroImageKind: 'banner', // Switch to 'photo' when an approved group photo is supplied.
-  heroAlt: 'Phantom Rippers team banner, sponsored by Mavin Hockey',
+  heroImage: 'assets/rippers-team.webp',
+  heroImageSmall: 'assets/rippers-team-mobile.webp',
+  heroImageKind: 'team',
+  heroWidth: 1600,
+  heroHeight: 2133,
+  heroAlt: 'Phantom Rippers team together at the rink in black, pink, and cyan jerseys',
   playerImage: 'assets/rippers-player.webp',
   heroImageIsPlaceholder: false,
   logo: 'assets/rippers-logo.webp',

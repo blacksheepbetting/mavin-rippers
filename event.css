@@ -302,3 +302,25 @@ summary { font-size: 1rem; }
   .hero-brand-banner .hero-content { margin-top: 180px; }
   .hero-brand-banner h1 { font-size: 5.5rem; }
 }
+
+/* The group photo fades into the page; faces stay clear of the headline. */
+.hero-team-photo { min-height: 680px; background: #0a0b10; }
+.hero-team-photo .hero-art { width: 64%; max-width: 1000px; height: 100%; object-fit: cover; object-position: 50% 43%; opacity: 1; filter: brightness(.86) saturate(.9); -webkit-mask-image: linear-gradient(180deg,#000 75%,transparent 100%); mask-image: linear-gradient(180deg,#000 75%,transparent 100%); }
+.hero-team-photo:after { background: linear-gradient(90deg,#0a0b10 0%,#0a0b10 32%,#0a0b10ed 38%,#0a0b1033 50%,#0a0b1000 64%),linear-gradient(180deg,#0a0b1044,transparent 24%); }
+.hero-team-photo .hero-content { width: 34%; margin-block: 75px; }
+.hero-team-photo h1 { font-size: clamp(5rem,8.2vw,8rem); }
+.hero-team-photo .hero-stamp { display: none; }
+@media (max-width: 1000px) and (min-width: 761px) {
+  .hero-team-photo .hero-content { width: 35%; }
+  .hero-team-photo .hero-art { width: 65%; }
+}
+@media (max-width: 760px) {
+  .hero-team-photo { min-height: 0; align-items: flex-end; }
+  .hero-team-photo .hero-art { width: 100%; max-width: none; height: min(83.33vw,500px); top: 0; object-position: 50% 43%; filter: brightness(.94) saturate(.95); -webkit-mask-image: linear-gradient(180deg,#000 72%,transparent 100%); mask-image: linear-gradient(180deg,#000 72%,transparent 100%); }
+  .hero-team-photo:after { background: linear-gradient(180deg,#0a0b101a,transparent 25%); }
+  .hero-team-photo .hero-content { width: auto; margin: clamp(250px,80vw,490px) 6% 48px; }
+  .hero-team-photo h1 { font-size: 6rem; }
+}
+@media (max-width: 370px) {
+  .hero-team-photo h1 { font-size: 5.5rem; }
+}

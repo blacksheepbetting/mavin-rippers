@@ -10,7 +10,7 @@ A responsive team website with Home, Scores, Schedule, The Team, and a featured 
 - Registration now requires a choice between **Pay in full** (the current $675 early-bird or $750 regular team rate) and **Reserve a team spot — $100, non-refundable**.
 - Choosing the reservation reveals a required non-refundable-fee acknowledgment. The choice, selected amount, and acknowledgment are retained through review/edit and included in the prepared submission data. Switching to full payment clears the reservation acknowledgment.
 - No credit toward the full entry fee, remaining balance, balance due date, or payment-processing service has been assumed. The form still does not collect payment or guarantee a reserved spot.
-- The supplied team banner replaces the individual-player homepage hero temporarily. An approved **team group photo is still needed**. Set `heroImage`, `heroAlt`, and `heroImageKind: 'photo'` in `site-data.js` when it is supplied. `playerImage` keeps the existing portrait separate for the team page.
+- The owner-supplied team group photo now fills the homepage hero with CSS fades into the dark page. Desktop places the headline beside the group; mobile places the group above the headline. Responsive 800px/1600px WebP copies preserve the original people and jerseys. `playerImage` keeps the existing individual portrait separate for the team page.
 
 The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
 
@@ -59,7 +59,7 @@ The prepared client sends a JSON POST containing the form fields, `paymentOption
 
 ## Artwork
 
-The owner-supplied logo, banner, and event flyers are used throughout the site. The individual player photograph remains on the team page and in the gallery, with the team banner used temporarily on the opening page while a group photo is pending. Assets are optimized WebP copies; original Photos Library files are unchanged. See [ASSETS.md](ASSETS.md).
+The owner-supplied logo, banner, and event flyers are used throughout the site. The individual player photograph remains on the team page and in the gallery, with the supplied group photo blended into the opening page. Assets are optimized WebP copies; original Photos Library files are unchanged. See [ASSETS.md](ASSETS.md).
 
 ## Run locally
 
