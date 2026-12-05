@@ -87,7 +87,7 @@ function doPost(event) {
     if (found) {
       row = found.getRow();
       if (sheet.getRange(row, 18).getValue() !== fingerprint) throw new Error('entry_changed');
-      if (sheet.getRange(row, 17).getValue() === 'Sent') return json_({success: true, submissionId: entry.submissionId});
+      if (sheet.getRange(row, 17).getValue() === 'Sent') return receipt_(entry, sheet.getRange(row, 1, 1, REGISTRATION.headers.length).getValues()[0]);
     } else {
       checkRate_(entry.email);
       row = lastRow + 1;
@@ -111,13 +111,19 @@ function doPost(event) {
       body: emailBody_(entry, values[10], values[11])});
     sheet.getRange(row, 17).setValue('Sent');
     SpreadsheetApp.flush();
-    return json_({success: true, submissionId: entry.submissionId});
+    return receipt_(entry, values);
   } catch (error) {
     // Never return names, contact information, spreadsheet IDs, or exception stacks.
     return json_({success: false});
   } finally {
     if (lock && lock.hasLock()) lock.releaseLock();
   }
+}
+
+function receipt_(entry, values) {
+  return json_({success: true, submissionId: entry.submissionId,
+    selectedPaymentAmount: Number(values[10]), listedEntryFee: Number(values[11]),
+    currency: 'USD', paymentStatus: 'not_collected'});
 }
 
 function validate_(input) {
@@ -166,6 +172,7 @@ function emailBody_(entry, amount, rate) {
     '', 'Payment selection: ' + (entry.paymentOption === 'reserve' ? '$100 non-refundable reservation' : 'Pay in full'),
     'Selected amount: $' + amount + ' USD', 'Listed team entry: $' + rate + ' USD',
     'Non-refundable fee acknowledged: ' + (entry.reservationAcknowledged ? 'Yes' : 'Not applicable'),
+    'Reservation credit: ' + (entry.paymentOption === 'reserve' ? 'The $100 reservation payment is credited toward the total team entry fee. No payment has been collected by this form.' : 'Not applicable'),
     'Payment status: NOT COLLECTED. Organizer confirmation is required.',
     '', 'March 28 training: ' + (entry.trainingInterest || 'Not specified'),
     'Training interest is not a booking.', '', 'Notes: ' + (entry.notes || 'None'),

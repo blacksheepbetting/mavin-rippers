@@ -304,6 +304,11 @@ summary { font-size: 1rem; }
 }
 
 /* The group photo fades into the page; faces stay clear of the headline. */
+.entry-checkout { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.entry-checkout h4 { font-family: var(--display); font-size: 1.6rem; margin: 15px 0; }
+.entry-checkout .btn { display: flex; width: 100%; text-align: center; white-space: normal; line-height: 1.5; padding-inline: 16px; }
+.entry-checkout .entry-reference { font-size: .875rem; line-height: 1.7; overflow-wrap: anywhere; }
+.entry-reference span { color: var(--cyan); }
 .hero-team-photo { min-height: 680px; background: #0a0b10; }
 .hero-team-photo .hero-art { width: 64%; max-width: 1000px; height: 100%; object-fit: cover; object-position: 50% 43%; opacity: 1; filter: brightness(.86) saturate(.9); -webkit-mask-image: linear-gradient(180deg,#000 75%,transparent 100%); mask-image: linear-gradient(180deg,#000 75%,transparent 100%); }
 .hero-team-photo:after { background: linear-gradient(90deg,#0a0b10 0%,#0a0b10 32%,#0a0b10ed 38%,#0a0b1033 50%,#0a0b1000 64%),linear-gradient(180deg,#0a0b1044,transparent 24%); }

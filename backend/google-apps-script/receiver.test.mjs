@@ -45,10 +45,17 @@ export async function run(sourcePath) {
       post:input => context.doPost({postData:{contents:JSON.stringify(input)}}),get:() => context.doGet()};
   }
   const valid=setup();
-  assert.equal(valid.post({...valid.entry,selectedPaymentAmount:1,to:'attacker@example.com'}).success,true);
+  const receipt = valid.post({...valid.entry,selectedPaymentAmount:1,to:'attacker@example.com'});
+  assert.equal(receipt.success,true);
+  assert.equal(receipt.selectedPaymentAmount,100);assert.equal(receipt.listedEntryFee,675);
+  assert.equal(receipt.currency,'USD');assert.equal(receipt.paymentStatus,'not_collected');
+  assert.equal(receipt.submissionId,valid.entry.submissionId);
   assert.equal(valid.rows[1][10],100);assert.equal(valid.rows[1][11],675);assert.equal(valid.rows[1][13],'Not collected');
   assert.equal(valid.emails[0].to,'ashton@mavinrippers.com');assert.equal(valid.emails[0].replyTo,'team@example.com');
   assert.match(valid.emails[0].body,/NOT COLLECTED/);
+  assert.match(valid.emails[0].body,/credited toward the total team entry fee/);
+  const duplicateReceipt = valid.post(valid.entry);
+  assert.equal(JSON.stringify(duplicateReceipt),JSON.stringify(receipt));
   assert.equal(valid.post(valid.entry).success,true);assert.equal(valid.rows.length,2);assert.equal(valid.emails.length,1);
   assert.equal(valid.post({...valid.entry,teamName:'Changed team'}).success,false);assert.equal(valid.rows.length,2);
   const invalid=setup();

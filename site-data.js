@@ -30,6 +30,7 @@ window.RIPPERS = {
     standardFee: 750,
     earlyBirdFee: 675,
     reservationFee: 100,
+    reservationCreditedTowardEntry: true,
     earlyBirdDeadline: '2027-02-01',
     earlyBirdDateLabel: 'February 1, 2027',
     poster: 'assets/rip-city-flyer-square.webp',
@@ -55,6 +56,20 @@ window.RIPPERS = {
     provider: 'google-apps-script',
     endpoint: 'https://script.google.com/macros/s/AKfycbwzuBHE66yA9jUiMG3ITd4lVseuSTVwpWX8MnX1aRxt7j_srgM7porLczvx7vUnk3LT/exec',
     enabled: true
+  },
+  payments: {
+    provider: 'stripe-payment-links',
+    // Test checkout is for the local preview; enable live links after owner verification.
+    enabled: false,
+    mode: 'test',
+    links: {
+      test: {
+        reserve: 'https://buy.stripe.com/test_eVqcN54kIa0s4oyaH0fjG00',
+        earlyBird: 'https://buy.stripe.com/test_eVq9ATg3q6OgbR08ySfjG01',
+        standard: 'https://buy.stripe.com/test_fZu3cvaJ6fkM4oy16qfjG02'
+      },
+      live: {reserve: null, earlyBird: null, standard: null}
+    }
   },
   /* Games: {id, date, division, home, away, homeScore, awayScore,
      status: 'scheduled'|'live'|'final', venue, tournament: 'Rip City Tournament'} */

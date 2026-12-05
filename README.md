@@ -9,7 +9,7 @@ A responsive team website with Home, Scores, Schedule, The Team, and a featured 
 - The team’s name is **Phantom Rippers**, spelled Rippers. Website text, navigation branding, page titles, metadata, and calendar producer text use this name. Mavin Hockey remains named as a sponsor; supplied artwork is preserved as provided.
 - Registration now requires a choice between **Pay in full** (the current $675 early-bird or $750 regular team rate) and **Reserve a team spot — $100, non-refundable**.
 - Choosing the reservation reveals a required non-refundable-fee acknowledgment. The choice, selected amount, and acknowledgment are retained through review/edit and included in the prepared submission data. Switching to full payment clears the reservation acknowledgment.
-- No credit toward the full entry fee, remaining balance, balance due date, or payment-processing service has been assumed. The form still does not collect payment or guarantee a reserved spot.
+- The user confirmed on December 4 that the $100 reservation payment is credited toward the full entry fee. The balance due date and early-bird reservation rules remain unconfirmed. Stripe checkout is prepared in its sandbox; real payment collection is disabled until owner verification and live configuration are complete. A registration receipt does not guarantee a reserved spot.
 - The owner-supplied team group photo now fills the homepage hero with CSS fades into the dark page. Desktop places the headline beside the group; mobile places the group above the headline. Responsive 800px/1600px WebP copies preserve the original people and jerseys. `playerImage` keeps the existing individual portrait separate for the team page.
 
 The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
@@ -56,7 +56,11 @@ registration: {
 
 `organizerEmail` alone does not enable sending. Never place private API keys or email-service credentials in these public files.
 
-The client sends JSON containing the form fields, a stable `submissionId`, `paymentOption` (`full` or `reserve`), `reservationAcknowledged`, event name/date, `listedEntryFee`, `selectedPaymentAmount`, `reservationFeeNonRefundable`, `paymentStatus: 'not_collected'`, currency USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. For Google Apps Script it uses a safelisted `text/plain;charset=utf-8` request and requires readable JSON `{ "success": true, "submissionId": "<matching ID>" }`. A rejected, opaque, or mismatched response never displays success. The receiver validates entries, calculates its own prices, and reuses an existing row on an unchanged retry. The form includes a timeout and prevents repeated submission after confirmed success.
+The client sends JSON containing the form fields, a stable `submissionId`, `paymentOption` (`full` or `reserve`), `reservationAcknowledged`, event name/date, `listedEntryFee`, `selectedPaymentAmount`, `reservationFeeNonRefundable`, `paymentStatus: 'not_collected'`, currency USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. For Google Apps Script it uses a safelisted `text/plain;charset=utf-8` request and requires readable JSON with `success: true` and the matching `submissionId`. A rejected, opaque, or mismatched response never displays success. The receiver validates entries, calculates its own prices, returns the saved `listedEntryFee` and `selectedPaymentAmount` with `currency: 'USD'` and `paymentStatus: 'not_collected'`, and reuses an existing row on an unchanged retry. The form includes a timeout and prevents repeated submission after confirmed success.
+
+### Stripe checkout
+
+The three sandbox checkout options and registration-to-checkout handoff are implemented and tested. `payments.enabled` is false in the public configuration. See [PAYMENTS.md](PAYMENTS.md) for the owner activation steps, verified test, and manual payment reconciliation limits. No payment webhook or automatic paid-status update is installed.
 
 ## Artwork
 
@@ -90,6 +94,7 @@ Results and team records are based on manually maintained game data. There is no
 - `index.html` — navigation, metadata, footer, photo viewer
 - `app.js` — pages, routes, filters, photo viewer, calendar download
 - `registration.js` — team-entry form, draft/review state, and verified delivery handler
+- `stripe-checkout.js` — validated Stripe links and checkout selection from confirmed registration receipts
 - `styles.css` — original site styling
 - `event.css` — supplied artwork, legible type, responsive registration styling
 - `site-data.js` — owner-editable content
