@@ -12,6 +12,8 @@
   let feedback = '';
   let feedbackType = '';
   let submitted = false;
+  let submissionId = '';
+  let submittedDraft = '';
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = amount => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(amount);
   function currentEntryFee(now = new Date()) {
@@ -71,9 +73,13 @@
     const timeout=setTimeout(()=>controller.abort(),20000);
     try {
       const fee=currentEntryFee();
-      const response=await fetch(endpoint(),{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify({...draft,event:data.tournament.name,eventDate:data.tournament.startDate,listedEntryFee:fee.amount,selectedPaymentAmount:draft.paymentOption==='reserve'?reservationFee():fee.amount,reservationFeeNonRefundable:draft.paymentOption==='reserve',paymentStatus:'not_collected',currency:'USD',trainingInterestIsBooking:false,_gotcha:''}),signal:controller.signal});
+      const fingerprint=JSON.stringify(draft);
+      if(!submissionId || submittedDraft!==fingerprint){submissionId=window.crypto?.randomUUID?.() || 'entry-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);submittedDraft=fingerprint;}
+      const google=data.registration?.provider==='google-apps-script';
+      const response=await fetch(endpoint(),{method:'POST',headers:{'Accept':'application/json','Content-Type':google?'text/plain;charset=utf-8':'application/json'},credentials:'omit',body:JSON.stringify({...draft,submissionId,event:data.tournament.name,eventDate:data.tournament.startDate,listedEntryFee:fee.amount,selectedPaymentAmount:draft.paymentOption==='reserve'?reservationFee():fee.amount,reservationFeeNonRefundable:draft.paymentOption==='reserve',paymentStatus:'not_collected',currency:'USD',trainingInterestIsBooking:false,_gotcha:''}),signal:controller.signal});
       const receipt=await response.json();
       if(!response.ok || !(receipt.success===true || receipt.ok===true))throw new Error('unconfirmed');
+      if(google && receipt.submissionId!==submissionId)throw new Error('unconfirmed');
       submitted=true;step='complete';refreshPanel();
     } catch(error) {
       feedback=error.name==='AbortError'?'We could not confirm receipt in time. Please check with the organizers before trying again.':'We could not confirm your registration was received. Your details remain in this tab so you can review them and try again.';

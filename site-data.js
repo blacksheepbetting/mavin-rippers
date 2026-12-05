@@ -49,11 +49,12 @@ window.RIPPERS = {
     supporters: ['Sickmitts', 'Mavin Hockey', 'Rinkster', 'Jersey Mike’s', 'Best Shift Hockey']
   },
   registration: {
-    // Email delivery will be connected after the organizer provides the destination.
-    // Set a verified HTTPS submission endpoint before enabling collection.
-    organizerEmail: null,
-    endpoint: null,
-    enabled: false
+    // Private Google Sheets tracker and organizer email receiver.
+    // Only enable a deployment after verifying a matching receipt and inbox delivery.
+    organizerEmail: 'ashton@mavinrippers.com',
+    provider: 'google-apps-script',
+    endpoint: 'https://script.google.com/macros/s/AKfycbwzuBHE66yA9jUiMG3ITd4lVseuSTVwpWX8MnX1aRxt7j_srgM7porLczvx7vUnk3LT/exec',
+    enabled: true
   },
   /* Games: {id, date, division, home, away, homeScore, awayScore,
      status: 'scheduled'|'live'|'final', venue, tournament: 'Rip City Tournament'} */

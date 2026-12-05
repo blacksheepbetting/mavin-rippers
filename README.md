@@ -35,27 +35,28 @@ Exact game times, competition format, roster requirements, game guarantee, the f
 
 The form collects team name, division, payment option, optional city and estimated player count, team contact name, email, phone, optional training interest, and notes. It provides required-field and phone validation, the conditional reservation acknowledgment, a review screen, and an edit action.
 
-**Delivery is intentionally disabled until the organizer supplies the Phantom Rippers email and a submission service is connected.** Visitors can fill out and review the form, but the preview states that no entry has been sent. The form does not collect payment.
+**Registrations go to ashton@mavinrippers.com and the organizer's private Google Sheet.** The Google receiver is deployed and collection is enabled. A clearly labeled synthetic entry passed the complete Safari form on December 4, 2026: the page received its matching confirmation, the notification arrived in Ashton's inbox, and the tracker stored the same reference with notification status `Sent`. The form does not collect payment.
 
-Drafts remain in page memory while navigating within the site. They are not saved to local storage, committed to GitHub, or uploaded during preview. Reloading or closing the page clears a draft.
+Drafts remain in page memory while navigating within the site. They are sent only after the representative reviews the details and selects **Submit team registration**. Drafts are not saved to local storage or committed to GitHub. Reloading or closing the page clears a draft.
 
-### Connect delivery later
+### Google delivery setup
 
-GitHub Pages serves static files and does not send email on its own. Once the organizer email is available, connect a suitable email/form backend and verify delivery before enabling collection.
+GitHub Pages serves static files and does not send email on its own. The deployed [Google Apps Script receiver](backend/google-apps-script/README.md) runs in the organizer-owned Google account, stores entries in a private Google Sheet, and notifies Ashton. The public endpoint accepts submissions; it provides no access to read the tracker.
 
 In `site-data.js`, `registration` contains:
 
 ```js
 registration: {
-  organizerEmail: null, // Recipient will be supplied later.
-  endpoint: null,      // Verified HTTPS JSON submission endpoint.
-  enabled: false      // Keep false until delivery has been verified.
+  organizerEmail: 'ashton@mavinrippers.com',
+  provider: 'google-apps-script',
+  endpoint: 'https://script.google.com/macros/s/<deployment-id>/exec', // Actual verified URL is in site-data.js.
+  enabled: true
 }
 ```
 
 `organizerEmail` alone does not enable sending. Never place private API keys or email-service credentials in these public files.
 
-The prepared client sends a JSON POST containing the form fields, `paymentOption` (`full` or `reserve`), `reservationAcknowledged`, event name/date, `listedEntryFee`, `selectedPaymentAmount`, `reservationFeeNonRefundable`, `paymentStatus: 'not_collected'`, currency USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. The backend must enforce its own validation, spam protection, pricing, acknowledgment, and registration policies. It must return a successful HTTP status and JSON `{ "success": true }` or `{ "ok": true }` after accepting an entry. A rejected or unconfirmed response never displays a success message. The form includes a timeout and prevents repeated submission after confirmed success.
+The client sends JSON containing the form fields, a stable `submissionId`, `paymentOption` (`full` or `reserve`), `reservationAcknowledged`, event name/date, `listedEntryFee`, `selectedPaymentAmount`, `reservationFeeNonRefundable`, `paymentStatus: 'not_collected'`, currency USD, `trainingInterestIsBooking: false`, and an empty `_gotcha` honeypot. For Google Apps Script it uses a safelisted `text/plain;charset=utf-8` request and requires readable JSON `{ "success": true, "submissionId": "<matching ID>" }`. A rejected, opaque, or mismatched response never displays success. The receiver validates entries, calculates its own prices, and reuses an existing row on an unchanged retry. The form includes a timeout and prevents repeated submission after confirmed success.
 
 ## Artwork
 
@@ -88,10 +89,10 @@ Results and team records are based on manually maintained game data. There is no
 
 - `index.html` — navigation, metadata, footer, photo viewer
 - `app.js` — pages, routes, filters, photo viewer, calendar download
-- `registration.js` — team-entry form, draft/review state, and prepared delivery handler
+- `registration.js` — team-entry form, draft/review state, and verified delivery handler
 - `styles.css` — original site styling
 - `event.css` — supplied artwork, legible type, responsive registration styling
 - `site-data.js` — owner-editable content
 - `assets/` — supplied artwork and self-hosted font
 
-GitHub Pages publishes `main` from `/`. Before the official launch, connect and verify the registration destination, confirm remaining event rules and game information, and remove the preview label and robots tag once approved.
+GitHub Pages publishes `main` from `/`. Before the official launch, confirm remaining event rules and game information, connect payment collection separately, and remove the preview label and robots tag once approved. Re-test registration delivery after changing its receiver or destination.
