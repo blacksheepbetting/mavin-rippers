@@ -9,6 +9,7 @@ export async function run(root) {
   function setup() {
     const context={window:{},URL};vm.createContext(context);vm.runInContext(sources['site-data.js'],context);
     context.window.RIPPERS.payments.enabled=true;
+    context.window.RIPPERS.payments.mode='test';
     context.window.RIPPERS.payments.links.test={reserve:'https://buy.stripe.com/test_reserve001?client_reference_id=old#fragment',earlyBird:'https://buy.stripe.com/test_early001',standard:'https://buy.stripe.com/test_standard001'};
     vm.runInContext(sources['stripe-checkout.js'],context);
     return {context,payments:context.window.RippersCheckout,config:context.window.RIPPERS.payments};
@@ -29,6 +30,19 @@ export async function run(root) {
   const live=setup();live.config.mode='live';live.config.links.live={reserve:'https://buy.stripe.com/reserve001',earlyBird:'https://buy.stripe.com/early001',standard:'https://buy.stripe.com/standard001'};
   assert.equal(live.payments.getCheckout(receipt,'reserve').isTest,false);
   live.config.links.live.reserve='https://buy.stripe.com/test_reserve001';assert.equal(live.payments.isConfigured(),false);
+
+  const deployed={window:{},URL};vm.createContext(deployed);
+  vm.runInContext(sources['site-data.js'],deployed);vm.runInContext(sources['stripe-checkout.js'],deployed);
+  assert.equal(deployed.window.RippersCheckout.isConfigured(),true);
+  for(const [choice,rate,amount,link] of [
+    ['reserve',675,100,'14A8wPaMw2ticE3grn1Fe01'],
+    ['full',675,675,'4gM9ATbQA9VK5bBb731Fe02'],
+    ['full',750,750,'14AfZhbQA0la47xgrn1Fe00']
+  ]) {
+    const checkout=deployed.window.RippersCheckout.getCheckout({...receipt,listedEntryFee:rate,selectedPaymentAmount:amount},choice);
+    assert.equal(checkout.isTest,false);assert.equal(checkout.amount,amount);
+    assert.equal(checkout.url,'https://buy.stripe.com/'+link+'?client_reference_id='+id);
+  }
 
   async function formTest(paymentOption, responseKind='valid') {
     const s=setup(),nodes=new Map();

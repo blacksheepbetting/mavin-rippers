@@ -9,7 +9,7 @@ A responsive team website with Home, Scores, Schedule, The Team, and a featured 
 - The team’s name is **Phantom Rippers**, spelled Rippers. Website text, navigation branding, page titles, metadata, and calendar producer text use this name. Mavin Hockey remains named as a sponsor; supplied artwork is preserved as provided.
 - Registration now requires a choice between **Pay in full** (the current $675 early-bird or $750 regular team rate) and **Reserve a team spot — $100, non-refundable**.
 - Choosing the reservation reveals a required non-refundable-fee acknowledgment. The choice, selected amount, and acknowledgment are retained through review/edit and included in the prepared submission data. Switching to full payment clears the reservation acknowledgment.
-- The user confirmed on December 4 that the $100 reservation payment is credited toward the full entry fee. The balance due date and early-bird reservation rules remain unconfirmed. Stripe checkout is prepared in its sandbox; real payment collection is disabled until owner verification and live configuration are complete. A registration receipt does not guarantee a reserved spot.
+- The user confirmed on December 4 that the $100 reservation payment is credited toward the full entry fee. The balance due date and early-bird reservation rules remain unconfirmed. Live Stripe checkout is enabled as of December 5, 2026 for the $100 reservation and $675/$750 full-entry options. A registration receipt does not guarantee a reserved spot.
 - The owner-supplied team group photo now fills the homepage hero with CSS fades into the dark page. Desktop places the headline beside the group; mobile places the group above the headline. Responsive 800px/1600px WebP copies preserve the original people and jerseys. `playerImage` keeps the existing individual portrait separate for the team page.
 
 The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
@@ -35,7 +35,7 @@ Exact game times, competition format, roster requirements, game guarantee, the f
 
 The form collects team name, division, payment option, optional city and estimated player count, team contact name, email, phone, optional training interest, and notes. It provides required-field and phone validation, the conditional reservation acknowledgment, a review screen, and an edit action.
 
-**Registrations go to ashton@mavinrippers.com and the organizer's private Google Sheet.** The Google receiver is deployed and collection is enabled. A clearly labeled synthetic entry passed the complete Safari form on December 4, 2026: the page received its matching confirmation, the notification arrived in Ashton's inbox, and the tracker stored the same reference with notification status `Sent`. The form does not collect payment.
+**Registrations go to ashton@mavinrippers.com and the organizer's private Google Sheet.** The Google receiver is deployed and collection is enabled. A clearly labeled synthetic entry passed the complete Safari form on December 4, 2026: the page received its matching confirmation, the notification arrived in Ashton's inbox, and the tracker stored the same reference with notification status `Sent`. After a confirmed registration, the representative can continue to live Stripe checkout for the selected payment.
 
 Drafts remain in page memory while navigating within the site. They are sent only after the representative reviews the details and selects **Submit team registration**. Drafts are not saved to local storage or committed to GitHub. Reloading or closing the page clears a draft.
 
@@ -60,7 +60,7 @@ The client sends JSON containing the form fields, a stable `submissionId`, `paym
 
 ### Stripe checkout
 
-The three sandbox checkout options and registration-to-checkout handoff are implemented and tested. `payments.enabled` is false in the public configuration. See [PAYMENTS.md](PAYMENTS.md) for the owner activation steps, verified test, and manual payment reconciliation limits. No payment webhook or automatic paid-status update is installed.
+Live checkout is enabled (`payments.enabled: true`, `mode: 'live'`) for $100 reservations, $675 early-bird entry, and $750 regular entry. Stripe activation shows Complete, all three checkout pages were checked in Safari, and successful-payment customer email receipts are enabled. See [PAYMENTS.md](PAYMENTS.md) for verified links, testing, and manual payment reconciliation. No payment webhook or automatic paid-status update is installed; the organizer must verify payments in Stripe before marking entries paid or reserved.
 
 ## Artwork
 
@@ -100,4 +100,4 @@ Results and team records are based on manually maintained game data. There is no
 - `site-data.js` — owner-editable content
 - `assets/` — supplied artwork and self-hosted font
 
-GitHub Pages publishes `main` from `/`. Before the official launch, confirm remaining event rules and game information, connect payment collection separately, and remove the preview label and robots tag once approved. Re-test registration delivery after changing its receiver or destination.
+GitHub Pages publishes `main` from `/`. Before the official launch, confirm remaining event rules and game information, establish balance deadlines and retire the early-bird Stripe link after its cutoff, and remove the preview label and robots tag once approved. Re-test registration delivery after changing its receiver or destination.

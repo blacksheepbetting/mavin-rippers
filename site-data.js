@@ -59,16 +59,20 @@ window.RIPPERS = {
   },
   payments: {
     provider: 'stripe-payment-links',
-    // Test checkout is for the local preview; enable live links after owner verification.
-    enabled: false,
-    mode: 'test',
+    // Live checkout verified in Safari on December 5, 2026.
+    enabled: true,
+    mode: 'live',
     links: {
       test: {
         reserve: 'https://buy.stripe.com/test_eVqcN54kIa0s4oyaH0fjG00',
         earlyBird: 'https://buy.stripe.com/test_eVq9ATg3q6OgbR08ySfjG01',
         standard: 'https://buy.stripe.com/test_fZu3cvaJ6fkM4oy16qfjG02'
       },
-      live: {reserve: null, earlyBird: null, standard: null}
+      live: {
+        reserve: 'https://buy.stripe.com/14A8wPaMw2ticE3grn1Fe01',
+        earlyBird: 'https://buy.stripe.com/4gM9ATbQA9VK5bBb731Fe02',
+        standard: 'https://buy.stripe.com/14AfZhbQA0la47xgrn1Fe00'
+      }
     }
   },
   /* Games: {id, date, division, home, away, homeScore, awayScore,
