@@ -3,6 +3,12 @@
    Leave unknown values null. Empty arrays produce honest coming-soon states. */
 window.RIPPERS = {
   teamName: 'Phantom Rippers',
+  community: {
+    title: 'Growing the game.',
+    intro: 'The Rippers are dedicated to growing the game of inline hockey and creating the same opportunities many of us had growing up.',
+    proceeds: 'A portion of tournament proceeds will support equipment, coaching, and development for the youth inline league in our hometown.',
+    donation: 'Hockey is one of the most expensive sports for kids to enter, so every contribution helps. To discuss donations or youth-league support, email'
+  },
   heroImage: 'assets/rippers-team.webp',
   heroImageSmall: 'assets/rippers-team-mobile.webp',
   heroImageKind: 'team',
@@ -37,6 +43,9 @@ window.RIPPERS = {
     portraitFlyer: 'assets/rip-city-poster.webp?v=2',
     wideFlyer: 'assets/rip-city-flyer-wide.webp?v=2',
     prizes: 'Cash prizes for division winners. Prizes from Rinkster, Mavin Hockey, and Sickmitts for MVP and top goalies.',
+    writeup: "Welcome to the first annual Rip City Roller Tournament. The Mavin Rippers, in partnership with Best Shift Training, are hosting a one-day tournament on Saturday, March 27, 2027, with three divisions: 18U, Adult Club, and Adult Silver/Gold.",
+    trainingWriteup: "On Sunday, March 28, we will keep the weekend moving with a two-hour training session led by Best Shift Training owner John Schiavo. John will also play in the tournament, giving teams the chance to meet and compete against one of the best inline players of all time.",
+    awards: 'Awards sponsored by Mavin Hockey, Rinkster, and Sickmitts will recognize division MVPs, top goalies, and team sportsmanship.',
     formatLabel: null,
     gameGuarantee: null,
     rulesUrl: null,
@@ -85,7 +94,7 @@ window.RIPPERS = {
     title:'Rip City hits Rockville on March 27',
     date:'2026-11-30',
     category:'Tournament announcement',
-    excerpt:'Three divisions. Cash prizes for division winners. $675 early-bird team entry by February 1, then $750 per team.',
+    excerpt:'The first annual Rip City Roller Tournament brings three divisions, cash prizes, and a full day of inline hockey to Rockville Sportsplex.',
     url:'#/rip-city'
   }, {
     title:'Train with John Schiavo',

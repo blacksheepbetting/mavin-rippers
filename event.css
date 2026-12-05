@@ -334,3 +334,31 @@ summary { font-size: 1rem; }
 @media (max-width: 370px) {
   .hero-team-photo h1 { font-size: 5.5rem; }
 }
+
+/* Community impact and tournament story copy. */
+.community-section { padding-top: 55px; padding-bottom: 80px; border-top: 1px solid var(--line); }
+.community-section .section-header { align-items: flex-start; margin-bottom: 28px; }
+.community-lede { max-width: 500px; margin: 0; color: #bcc0cc; font-size: 1rem; line-height: 1.8; }
+.community-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.community-grid article { min-height: 145px; padding: 27px 30px; background: var(--panel); }
+.community-grid article p { max-width: 520px; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
+.community-grid article a, .community-note a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.community-note { display: grid; grid-template-columns: .85fr 1.15fr 1.2fr; gap: 27px; align-items: start; margin: 0 0 55px; padding: 28px 30px; border: 1px solid #19e4eb44; background: linear-gradient(115deg, #10171f, #11121b); }
+.community-note .eyebrow { margin-bottom: 10px; }
+.community-note h3 { margin: 0; font-size: 2.15rem; }
+.community-note > p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
+.community-note .community-donation { border-left: 2px solid var(--pink); padding-left: 20px; }
+.tournament-awards { border-left: 2px solid var(--pink); padding-left: 15px; }
+.tournament-awards strong { color: var(--white); }
+@media (max-width: 760px) {
+  .community-section { padding-top: 45px; padding-bottom: 60px; }
+  .community-section .section-header { display: block; margin-bottom: 25px; }
+  .community-lede { font-size: 1rem; }
+  .community-grid { grid-template-columns: 1fr; }
+  .community-grid article { min-height: 0; padding: 23px 20px; }
+  .community-grid article p { font-size: 1rem; }
+  .community-note { grid-template-columns: 1fr; gap: 18px; margin-bottom: 40px; padding: 23px 20px; }
+  .community-note h3 { font-size: 2rem; }
+  .community-note > p { font-size: 1rem; }
+  .community-note .community-donation { border-left: 0; border-top: 2px solid var(--pink); padding: 17px 0 0; }
+}
