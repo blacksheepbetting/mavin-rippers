@@ -100,5 +100,5 @@ window.RIPPERS = {
   partners: [],
   /* Add only verified, owner-approved public links. */
   socialLinks: [{label:'Instagram', url:'https://www.instagram.com/dcphantomrippers/'}],
-  contactEmail: null
+  contactEmail: 'ashton@mavinrippers.com'
 };

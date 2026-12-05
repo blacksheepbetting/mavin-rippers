@@ -2,7 +2,7 @@
 
 A responsive team website with Home, Scores, Schedule, The Team, and a featured Rip City Roller Tournament hub.
 
-**Client review version.** Full launch target: mid-December 2026. The `noindex,nofollow` tag and concept-preview footer remain until launch approval.
+**Public launch configuration.** The primary address is `https://www.mavinrippers.com/`, with `mavinrippers.com` redirecting to it. The site remains hosted on GitHub Pages and DNS stays at Porkbun. Search indexing is enabled; social-sharing metadata, canonical URL, robots.txt, and sitemap.xml use the custom domain. The concept-preview footer has been removed.
 
 ## December 3 client revisions
 
@@ -12,7 +12,7 @@ A responsive team website with Home, Scores, Schedule, The Team, and a featured 
 - The user confirmed on December 4 that the $100 reservation payment is credited toward the full entry fee. The balance due date and early-bird reservation rules remain unconfirmed. Live Stripe checkout is enabled as of December 5, 2026 for the $100 reservation and $675/$750 full-entry options. A registration receipt does not guarantee a reserved spot.
 - The owner-supplied team group photo now fills the homepage hero with CSS fades into the dark page. Desktop places the headline beside the group; mobile places the group above the headline. Responsive 800px/1600px WebP copies preserve the original people and jerseys. `playerImage` keeps the existing individual portrait separate for the team page.
 
-The repository and preview URL retain their existing `mavin-rippers` path so previously shared links continue to work.
+The repository retains its existing `mavin-rippers` name. GitHub Pages redirects its original public URL to the configured custom domain.
 
 ## Updated tournament flyer
 
@@ -100,4 +100,4 @@ Results and team records are based on manually maintained game data. There is no
 - `site-data.js` — owner-editable content
 - `assets/` — supplied artwork and self-hosted font
 
-GitHub Pages publishes `main` from `/`. Before the official launch, confirm remaining event rules and game information, establish balance deadlines and retire the early-bird Stripe link after its cutoff, and remove the preview label and robots tag once approved. Re-test registration delivery after changing its receiver or destination.
+GitHub Pages publishes `main` from `/`. `CNAME` contains `www.mavinrippers.com`; both the root and www DNS records point to `blacksheepbetting.github.io`, and GitHub handles the canonical redirect. Preserve Google Workspace MX, SPF, DKIM, and verification records when updating web DNS. Remaining organizer content includes event rules, game information, and balance deadlines. Retire the early-bird Stripe link after its cutoff. Re-test registration delivery after changing its receiver, destination, or public domain.
