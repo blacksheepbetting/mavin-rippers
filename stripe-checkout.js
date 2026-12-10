@@ -20,6 +20,10 @@
     const config = settings();
     return Boolean(config && ['reserve', 'earlyBird', 'standard'].every(key => validLink(config.links?.[config.mode]?.[key], config.mode)));
   }
+  function isTrainingConfigured() {
+    const config = settings();
+    return Boolean(config && validLink(config.links?.[config.mode]?.training, config.mode));
+  }
   function getCheckout(receipt, paymentOption) {
     if (!isConfigured() || !receipt || !/^[A-Za-z0-9_-]{12,100}$/.test(receipt.submissionId || '')) return null;
     if (receipt.currency !== 'USD' || receipt.paymentStatus !== 'not_collected') return null;
@@ -33,5 +37,18 @@
     return {url: url.href, amount, isTest: config.mode === 'test',
       remainingAfterReservation: paymentOption === 'reserve' ? receipt.listedEntryFee - 100 : 0};
   }
-  window.RippersCheckout = {isConfigured, getCheckout};
+  function getTrainingCheckout(receipt, quantity) {
+    if (!isTrainingConfigured() || !receipt || receipt.registrationType !== 'training') return null;
+    const count = Number(quantity);
+    if (!Number.isInteger(count) || count < 1 || count > 99 || receipt.quantity !== count) return null;
+    if (receipt.currency !== 'USD' || receipt.paymentStatus !== 'not_collected' || receipt.unitAmount !== 50) return null;
+    if (receipt.selectedPaymentAmount !== count * receipt.unitAmount) return null;
+    const config = settings();
+    const url = validLink(config.links[config.mode].training, config.mode);
+    url.searchParams.set('client_reference_id', receipt.submissionId);
+    url.searchParams.set('quantity', String(count));
+    return {url: url.href, amount: receipt.selectedPaymentAmount, quantity: count,
+      unitAmount: receipt.unitAmount, isTest: config.mode === 'test'};
+  }
+  window.RippersCheckout = {isConfigured, isTrainingConfigured, getCheckout, getTrainingCheckout};
 })();

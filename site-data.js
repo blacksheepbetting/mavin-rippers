@@ -54,7 +54,9 @@ window.RIPPERS = {
       title: 'Open training with John Schiavo',
       dateLabel: 'March 28, 2027',
       price: '$50 per person',
-      note: 'Limited spots available. Training is a separate event from team tournament registration.'
+      unitPrice: 50,
+      note: 'Limited spots available. Training is a separate event from team tournament registration.',
+      registrationNote: 'Reserve one or more individual spots below. Each attendee is $50.'
     },
     supporters: ['Sickmitts', 'Mavin Hockey', 'Rinkster', 'Jersey Mike’s', 'Best Shift Hockey']
   },
@@ -63,8 +65,13 @@ window.RIPPERS = {
     // Only enable a deployment after verifying a matching receipt and inbox delivery.
     organizerEmail: 'ashton@mavinrippers.com',
     provider: 'google-apps-script',
-    endpoint: 'https://script.google.com/macros/s/AKfycbwzuBHE66yA9jUiMG3ITd4lVseuSTVwpWX8MnX1aRxt7j_srgM7porLczvx7vUnk3LT/exec',
+    endpoint: 'https://script.google.com/macros/s/AKfycby6pH4zD8Gg3ef6-pldkoF94XoaHmYRMDj2FGq_eEQdpd_l5qY5XXmCP-CEslGscFVXHA/exec',
     enabled: true
+  },
+  trainingRegistration: {
+    enabled: true,
+    provider: 'google-apps-script',
+    maxAttendees: 99
   },
   payments: {
     provider: 'stripe-payment-links',
@@ -75,12 +82,14 @@ window.RIPPERS = {
       test: {
         reserve: 'https://buy.stripe.com/test_eVqcN54kIa0s4oyaH0fjG00',
         earlyBird: 'https://buy.stripe.com/test_eVq9ATg3q6OgbR08ySfjG01',
-        standard: 'https://buy.stripe.com/test_fZu3cvaJ6fkM4oy16qfjG02'
+        standard: 'https://buy.stripe.com/test_fZu3cvaJ6fkM4oy16qfjG02',
+        training: null
       },
       live: {
         reserve: 'https://buy.stripe.com/14A8wPaMw2ticE3grn1Fe01',
         earlyBird: 'https://buy.stripe.com/4gM9ATbQA9VK5bBb731Fe02',
-        standard: 'https://buy.stripe.com/14AfZhbQA0la47xgrn1Fe00'
+        standard: 'https://buy.stripe.com/14AfZhbQA0la47xgrn1Fe00',
+        training: 'https://buy.stripe.com/8x29AT9Isc3S7jJb731Fe04'
       }
     }
   },

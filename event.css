@@ -109,6 +109,23 @@ body { font-size: 1rem; }
 .training-copy .training-note { font-size: .875rem; color: var(--muted); max-width: 530px; margin-bottom: 0; }
 .training-card > .btn { max-width: 210px; text-align: center; }
 .page-content > .training-section { padding-bottom: 65px; }
+.training-registration { border-top: 1px solid var(--line); padding-top: 70px; }
+.training-signup-layout { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 60px; }
+.training-signup-intro { position: sticky; top: 24px; }
+.training-signup-intro > h2 { font-size: clamp(3.5rem,5vw,5rem); line-height: .92; }
+.training-signup-intro > p { color: var(--muted); max-width: 410px; }
+.training-signup-intro .eyebrow { color: var(--cyan); }
+.training-signup-facts { margin: 30px 0 0; }
+.training-signup-facts > div { padding: 18px 0; border-top: 1px solid var(--line); }
+.training-signup-facts dt { color: var(--muted); font-size: .8125rem; margin-bottom: 6px; }
+.training-signup-facts dd { margin: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.5; }
+.training-signup-facts dd > span { display: block; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.training-signup-facts .training-signup-price { font: 700 3.5rem/1 var(--display); color: var(--pink); }
+.training-signup-price > span { margin-top: 8px; font-family: var(--body); line-height: 1.5; }
+.training-signup-intro .entry-fee-detail { font-size: .875rem; line-height: 1.75; margin: 23px 0; }
+.training-entry-card { min-width: 0; }
+.training-entry-form .entry-notes + .entry-notes { margin-top: 22px; }
+.training-entry-form .entry-field-help { max-width: 600px; }
 .tournament-prizes { display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: center; border-block: 1px solid var(--line); padding: 40px 0; margin: 10px 0 55px; }
 .tournament-prizes h2 { font-size: 3rem; margin-bottom: 0; }
 .tournament-prizes p { font-size: 1rem; color: #bcc0cc; }
@@ -234,6 +251,16 @@ summary { font-size: 1rem; }
   .training-copy p { font-size: 1rem; }
   .training-copy .training-note { font-size: .875rem; }
   .training-card > .btn { margin-left: 0; width: 100%; max-width: none; }
+  .training-registration { padding-top: 50px; padding-bottom: 55px; }
+  .training-signup-layout { grid-template-columns: 1fr; gap: 28px; }
+  .training-signup-intro { position: static; }
+  .training-signup-intro > h2 { font-size: 3.7rem; }
+  .training-signup-facts { margin-top: 25px; }
+  .training-signup-facts > div { display: grid; grid-template-columns: .8fr 1.2fr; gap: 18px; align-items: start; }
+  .training-signup-facts dt { padding-top: 3px; margin: 0; font-size: .875rem; }
+  .training-signup-facts .training-signup-price { font-size: 3rem; }
+  .training-signup-facts dd > span { font-size: .875rem; }
+  .training-signup-intro .entry-fee-detail { font-size: .875rem; }
   .rip-hero p { font-size: 1rem; }
   .rip-hero .official-poster { margin-top: 0; }
   .tournament-nav { gap: 22px; }
@@ -268,7 +295,9 @@ summary { font-size: 1rem; }
   .hero-content { margin-top: 260px; }
   .hero .button-row { flex-direction: column; align-items: stretch; }
   .entry-intro h2 { font-size: 3.3rem; }
+  .training-signup-intro > h2 { font-size: 3.3rem; }
   .entry-event-facts > div { grid-template-columns: 1fr; gap: 7px; }
+  .training-signup-facts > div { grid-template-columns: 1fr; gap: 7px; }
   #entry-panel { padding: 23px 16px; }
   .entry-preview-notice { padding-inline: 16px; }
   .training-card { display: block; padding: 23px 20px; }

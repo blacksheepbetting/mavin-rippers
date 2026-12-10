@@ -11,6 +11,9 @@ Live payment collection is enabled as of **December 5, 2026** (`payments.enabled
 | Non-refundable team reservation | $100 | https://buy.stripe.com/14A8wPaMw2ticE3grn1Fe01 |
 | Full early-bird team entry | $675 | https://buy.stripe.com/4gM9ATbQA9VK5bBb731Fe02 |
 | Full regular team entry | $750 | https://buy.stripe.com/14AfZhbQA0la47xgrn1Fe00 |
+| Open training (adjustable quantity, per person) | $50/person | https://buy.stripe.com/8x29AT9Isc3S7jJb731Fe04 |
+
+The March 28 training link accepts one or more attendees (quantity 1–99) and collects the customer’s full name. The website collects signup details first, then adds the signup reference and selected quantity to the hosted checkout URL.
 
 The user confirmed that the $100 reservation is credited toward the total entry fee. It is not an additional charge. The remaining-balance due date and whether a reservation locks early-bird pricing still need organizer confirmation; neither is promised by the website.
 
